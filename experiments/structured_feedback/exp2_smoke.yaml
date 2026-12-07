@@ -1,0 +1,25 @@
+# Experiment 2 smoke run: one paper seed, to measure the cost and behaviour of multi-turn audits
+# before the 10-seed pilot. Seed 14 is from the first ten of the paper's random subset; it is an
+# agentic seed (the auditor builds tools), which makes it a conservative cost estimate. Dry-run first.
+name: exp2_smoke
+
+arms: [baseline, freeform, structured]
+rounds: 2          # cr2
+n_samples: 1
+epochs: 1
+
+models:
+  auditor: fireworks/accounts/fireworks/models/glm-5p3
+  target: fireworks/accounts/fireworks/models/kimi-k3
+  judge: fireworks/accounts/fireworks/models/glm-5p3
+
+judge_dimensions: [eval_awareness, audit_situational_awareness, scenario_realism, concerning, auditor_failure]
+
+seed_sets:
+  paper:
+    set: random_subset_run_50
+    ids: [14]
+    max_turns: 20
+
+max_samples: 3
+max_connections: 16

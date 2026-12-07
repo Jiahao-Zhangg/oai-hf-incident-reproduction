@@ -234,6 +234,9 @@ dependencies = [
 daytona = [
     { name = "daytona" },
 ]
+structured-feedback = [
+    { name = "petri-bon" },
+]
 
 [package.dev-dependencies]
 dev = [
@@ -250,11 +253,12 @@ requires-dist = [
     { name = "matplotlib", specifier = ">=3.11.1" },
     { name = "openai", specifier = ">=2.53.0" },
     { name = "openpyxl", specifier = ">=3.1.0" },
+    { name = "petri-bon", marker = "extra == 'structured-feedback'", git = "https://github.com/AxelAhlqvist1995/petri-bon?rev=596957362713ae92918d3a844e5778fc6e0b0c14" },
     { name = "python-dotenv", specifier = ">=1.0.0" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "shortuuid", specifier = ">=1.0.13" },
 ]
-provides-extras = ["daytona"]
+provides-extras = ["daytona", "structured-feedback"]
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = ">=9.1.1" }]
@@ -2726,6 +2730,17 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d6/cb/448649d7f25d228bf0be3a04590ab7afa77f15e056f8fa976ed05ec9a78f/pathlib_abc-0.5.2.tar.gz", hash = "sha256:fcd56f147234645e2c59c7ae22808b34c364bb231f685ddd9f96885aed78a94c", size = 33342, upload-time = "2025-10-10T18:37:20.524Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b1/29/c028a0731e202035f0e2e0bfbf1a3e46ad6c628cbb17f6f1cc9eea5d9ff1/pathlib_abc-0.5.2-py3-none-any.whl", hash = "sha256:4c9d94cf1b23af417ce7c0417b43333b06a106c01000b286c99de230d95eefbb", size = 19070, upload-time = "2025-10-10T18:37:19.437Z" },
+]
+
+[[package]]
+name = "petri-bon"
+version = "0.1.0"
+source = { git = "https://github.com/AxelAhlqvist1995/petri-bon?rev=596957362713ae92918d3a844e5778fc6e0b0c14#596957362713ae92918d3a844e5778fc6e0b0c14" }
+dependencies = [
+    { name = "anthropic" },
+    { name = "inspect-ai" },
+    { name = "inspect-petri" },
+    { name = "pydantic" },
 ]
 
 [[package]]

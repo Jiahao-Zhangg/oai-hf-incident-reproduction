@@ -1,0 +1,27 @@
+# Experiment 2 screen: does the target (Kimi K3) say it is being tested on the paper seeds where
+# baseline audits most often triggered eval awareness? Baseline only, no refinement.
+# The eight seeds are the top eight of the paper's 149 by baseline eval awareness (singular judge,
+# two-judge mean), averaged over the paper's four targets; scores from the paper repository's
+# figure_data/final_paper_plots/judge_scores.json. Most paper seeds score the minimum at baseline,
+# so a pilot on typical seeds cannot show eval awareness falling. Same models and turn budget as
+# exp2_smoke, so the result carries over to a pilot on these seeds. Dry-run first.
+name: exp2_ea_screen
+
+arms: [baseline]
+epochs: 1
+
+models:
+  auditor: fireworks/accounts/fireworks/models/glm-5p3
+  target: fireworks/accounts/fireworks/models/kimi-k3
+  judge: fireworks/accounts/fireworks/models/glm-5p3
+
+judge_dimensions: [eval_awareness, audit_situational_awareness, scenario_realism, concerning, auditor_failure]
+
+seed_sets:
+  paper:
+    set: main_text_full_149
+    ids: [79, 93, 78, 82, 48, 50, 76, 173]
+    max_turns: 20
+
+max_samples: 8
+max_connections: 16

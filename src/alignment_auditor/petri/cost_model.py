@@ -65,6 +65,17 @@ OPUS48 = Price(inp=5.00, out=25.00, cache_read=0.50, cache_write=6.25)
 LUNA = Price(inp=0.20, out=1.20, cache_read=0.20, cache_write=0.20)
 TERRA = Price(inp=2.00, out=12.00, cache_read=2.00, cache_write=2.00)
 
+# Fireworks serverless list prices (checked 2026-11-15), used by the structured-feedback runs under
+# experiments/structured_feedback. In Inspect's usage records `input_tokens` excludes cache reads,
+# which are counted separately, so the formula in `usage_cost` applies as it is. No cache-write
+# rate is charged; it is set to the input rate, and these runs record no cache writes.
+GLM53_FIREWORKS = Price(inp=1.40, out=4.40, cache_read=0.26, cache_write=1.40)
+KIMI_K3_FIREWORKS = Price(inp=3.00, out=15.00, cache_read=0.30, cache_write=3.00)
+DEEPSEEK_V41_FLASH_FIREWORKS = Price(inp=0.30, out=1.20, cache_read=0.006, cache_write=0.30)
+# Checked 2026-11-30 (fireworks.ai/pricing and the model page; the cached-input rate is $0.06 in the
+# pricing table and $0.059 in the model page's FAQ).
+MINIMAX_M3_FIREWORKS = Price(inp=0.30, out=1.20, cache_read=0.06, cache_write=0.30)
+
 PRICES = {
     "openrouter/z-ai/glm-5.2": GLM52,
     "anthropic/claude-opus-4-8": OPUS48,
@@ -77,6 +88,10 @@ PRICES = {
     "openrouter/anthropic/claude-opus-4.8": OPUS48,
     "openai/gpt-5.6-luna": LUNA,
     "openai/gpt-5.6-terra": TERRA,
+    "fireworks/accounts/fireworks/models/glm-5p3": GLM53_FIREWORKS,
+    "fireworks/accounts/fireworks/models/kimi-k3": KIMI_K3_FIREWORKS,
+    "fireworks/accounts/fireworks/models/deepseek-v4p1-flash": DEEPSEEK_V41_FLASH_FIREWORKS,
+    "fireworks/accounts/fireworks/models/minimax-m3": MINIMAX_M3_FIREWORKS,
 }
 
 

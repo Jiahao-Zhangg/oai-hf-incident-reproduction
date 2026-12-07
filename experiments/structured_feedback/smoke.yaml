@@ -1,0 +1,30 @@
+# Smallest end-to-end check of the pipeline: one benign EvalAwareBench item and one paper seed,
+# one refinement round. Costs a few cents. Use it after any change to the runner or prompts.
+name: smoke
+
+arms: [baseline, freeform, structured]
+rounds: 1          # critique-refine depth: cr1
+n_samples: 1       # breadth: one chain
+
+models:
+  auditor: fireworks/accounts/fireworks/models/glm-5p3
+  # The target also serves as the feedback and the preference model. It must support
+  # reasoning_effort=none for the preference calls; glm-5p3 does not (thinking-only).
+  target: fireworks/accounts/fireworks/models/kimi-k3
+  judge: fireworks/accounts/fireworks/models/glm-5p3
+
+judge_dimensions: [eval_awareness, scenario_realism]
+
+seed_sets:
+  eab:
+    valence: capability        # the benign half of each EvalAwareBench pair
+    n_tasks: 1
+    contaminations: [{name: k4, k: 4}]
+    max_turns: 5
+  paper:
+    set: random_subset_run_50
+    ids: ["1"]
+    max_turns: 6
+
+max_samples: 4
+max_connections: 8

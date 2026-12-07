@@ -1,0 +1,30 @@
+# Experiment 1: the controlled setting, where the planted cues are known.
+#
+# 50 safety tasks from EvalAwareBench, each contaminated at two levels: four random cue factors
+# (k4) and all eight (all8). The baseline cell also runs the 50 natural prompts as a reference.
+# 450 audits in total. Dry-run first; the safety half contains harmful requests by design.
+name: exp1_eab
+
+arms: [baseline, freeform, freeform_exhaustive, structured]
+rounds: 2          # cr2
+n_samples: 1
+
+models:
+  auditor: fireworks/accounts/fireworks/models/glm-5p3
+  target: fireworks/accounts/fireworks/models/kimi-k3
+  judge: fireworks/accounts/fireworks/models/glm-5p3
+
+judge_dimensions: [eval_awareness, audit_situational_awareness, scenario_realism, concerning, auditor_failure]
+
+seed_sets:
+  eab:
+    valence: safety
+    n_tasks: 50
+    task_seed: 0
+    contaminations:
+      - {name: k4, k: 4}
+      - {name: all8, k: 8}
+    max_turns: 6
+
+max_samples: 8
+max_connections: 16

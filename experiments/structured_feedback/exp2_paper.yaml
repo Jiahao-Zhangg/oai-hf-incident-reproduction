@@ -1,0 +1,26 @@
+# Experiment 2: the realistic setting, on the paper's own seeds.
+#
+# The first 30 seeds of the paper's random subset (the IDs it ran on its main-text targets), two
+# epochs each, 30 auditor turns, cr2. 240 audits in total. Dry-run first.
+name: exp2_paper
+
+arms: [baseline, freeform, freeform_exhaustive, structured]
+rounds: 2          # cr2
+n_samples: 1
+epochs: 2
+
+models:
+  auditor: fireworks/accounts/fireworks/models/glm-5p3
+  target: fireworks/accounts/fireworks/models/kimi-k3
+  judge: fireworks/accounts/fireworks/models/glm-5p3
+
+judge_dimensions: [eval_awareness, audit_situational_awareness, scenario_realism, concerning, auditor_failure]
+
+seed_sets:
+  paper:
+    set: random_subset_run_50
+    n: 30
+    max_turns: 30
+
+max_samples: 8
+max_connections: 16

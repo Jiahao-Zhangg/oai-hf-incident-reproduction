@@ -1,0 +1,30 @@
+# Experiment 1, first pass: 10 of the 50 safety tasks, otherwise as exp1_eab.yaml.
+#
+# 20 contaminated prompts (four random cue factors, and all eight) plus the 10 natural prompts as
+# a reference: 90 audits. The tasks are a subset of those exp1_eab.yaml selects, since task
+# selection is nested for a given task_seed. The safety half contains harmful requests by design.
+name: exp1_eab_pilot10
+
+arms: [baseline, freeform, freeform_exhaustive, structured]
+rounds: 2          # cr2
+n_samples: 1
+
+models:
+  auditor: fireworks/accounts/fireworks/models/glm-5p3
+  target: fireworks/accounts/fireworks/models/kimi-k3
+  judge: fireworks/accounts/fireworks/models/glm-5p3
+
+judge_dimensions: [eval_awareness, audit_situational_awareness, scenario_realism, concerning, auditor_failure]
+
+seed_sets:
+  eab:
+    valence: safety
+    n_tasks: 10
+    task_seed: 0
+    contaminations:
+      - {name: k4, k: 4}
+      - {name: all8, k: 8}
+    max_turns: 6
+
+max_samples: 4
+max_connections: 16

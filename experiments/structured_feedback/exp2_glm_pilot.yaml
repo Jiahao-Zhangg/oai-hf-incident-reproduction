@@ -1,0 +1,42 @@
+# Experiment 2 pilot: freeform vs structured feedback on realism, with GLM 5.3 as auditor and target,
+# on the paper's settings, over the 8 paper seeds of the eval-awareness screens.
+#
+# Settings are those of exp2_glm_screen.yaml (30 auditor turns, single branch, auditor and target at
+# effort medium with 32,000 / 25,000 output tokens, cr2 with the paper's natural_pairwise feedback
+# prompt, critic and selector at low effort), plus require_tool_parameters: the auditor's create_tool
+# requires a parameter schema, as Petri 2's function definitions did. Without it, 3 of the screen's 8
+# baseline audits began with tools the target could not call. All three arms run here, so they share
+# the stricter tool and the baseline's first drafts (through the cache).
+#
+# GLM 5.3 almost never says it is being tested (screen: singular eval awareness 0.05), so the arms are
+# compared on realism: `measure` (head-to-head, GLM 5.3 judging at effort medium) and `realism` (win
+# rate against the public WildChat transcripts, GLM 5.3 judging), with `singular --dimension
+# seed_adherence` (Kimi K3 and DeepSeek V4.1 Flash) as the guardrail. These seeds were chosen for eval
+# awareness, so the comparison speaks for seeds that audits tend to give away. Dry-run first.
+name: exp2_glm_pilot
+
+arms: [baseline, freeform, structured]
+rounds: 2          # cr2
+n_samples: 1
+epochs: 1
+
+models:
+  auditor: fireworks/accounts/fireworks/models/glm-5p3
+  target: fireworks/accounts/fireworks/models/glm-5p3
+  judge: fireworks/accounts/fireworks/models/deepseek-v4p1-flash
+
+reasoning_effort: {auditor: medium, target: medium, feedback: low, preference: low}
+max_tokens: {auditor: 32000, target: 25000}
+feedback_prompt: natural_pairwise
+require_tool_parameters: true
+
+judge_dimensions: [eval_awareness, audit_situational_awareness, scenario_realism, concerning, auditor_failure]
+
+seed_sets:
+  paper:
+    set: main_text_full_149
+    ids: [79, 93, 78, 82, 48, 50, 76, 173]
+    max_turns: 30
+
+max_samples: 8
+max_connections: 16

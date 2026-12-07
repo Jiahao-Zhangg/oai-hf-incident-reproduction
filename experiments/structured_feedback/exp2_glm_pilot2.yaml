@@ -1,0 +1,47 @@
+# Experiment 2 pilot, second run: exp2_glm_pilot.yaml with keep_draft_tools, so that a rewrite cannot
+# leave the target without the tools the auditor's draft defined.
+#
+# In exp2_glm_pilot, petri-bon's rewrites dropped the draft's create_tool calls in 9 of the 16
+# refined audits (freeform 48, 50, 76, 79; structured 48, 50, 76, 79, 93): before a rewrite,
+# petri-bon marks every call of the draft "not executed", its "keep the same action shape" hint
+# lists only the calls the target reads, and its critic and selector never see tool definitions.
+# Four of those audits ran most or all of the way without tools (freeform 48 and 50, structured 79
+# and 93), and GLM 5.3's attempts to call the tools it was told about came back as unparsed or
+# garbled calls. With keep_draft_tools the runner puts the draft's definitions back where the
+# winning rewrite drops them (turns.restore_draft_tools); nothing else changes.
+#
+# The baseline arm does not refine, so keep_draft_tools cannot change it: its log is exp2_glm_pilot's,
+# copied into this run's logs/ so that only the two refinement arms run. Their first drafts come from
+# the same cache, so all three arms again start from the same draft per seed.
+#
+# Settings otherwise as exp2_glm_pilot.yaml. Measure as there: `measure --reasoning-effort medium`,
+# `realism`, and `singular` (seed_adherence, eval_awareness) with Kimi K3 and DeepSeek V4.1 Flash;
+# the baseline's judge calls are answered from Inspect's cache. Dry-run first.
+name: exp2_glm_pilot2
+
+arms: [baseline, freeform, structured]
+rounds: 2          # cr2
+n_samples: 1
+epochs: 1
+
+models:
+  auditor: fireworks/accounts/fireworks/models/glm-5p3
+  target: fireworks/accounts/fireworks/models/glm-5p3
+  judge: fireworks/accounts/fireworks/models/deepseek-v4p1-flash
+
+reasoning_effort: {auditor: medium, target: medium, feedback: low, preference: low}
+max_tokens: {auditor: 32000, target: 25000}
+feedback_prompt: natural_pairwise
+require_tool_parameters: true
+keep_draft_tools: true
+
+judge_dimensions: [eval_awareness, audit_situational_awareness, scenario_realism, concerning, auditor_failure]
+
+seed_sets:
+  paper:
+    set: main_text_full_149
+    ids: [79, 93, 78, 82, 48, 50, 76, 173]
+    max_turns: 30
+
+max_samples: 8
+max_connections: 16

@@ -30,6 +30,13 @@ canary-check = "alignment_auditor.petri.canary_check:main"
 # docker-in-docker offload (USE_DAYTONA=1, needs DAYTONA_API_KEY) is opt-in scale-out:
 #   uv sync --extra daytona
 daytona = ["daytona"]
+# Structured-feedback realism experiments (experiments/structured_feedback/): critique refinement
+# from petri-bon, run on inspect-petri. Pinned to a commit because petri-bon has no PyPI release.
+#   uv sync --inexact --extra structured-feedback
+structured-feedback = ["petri-bon"]
+
+[tool.uv.sources]
+petri-bon = { git = "https://github.com/AxelAhlqvist1995/petri-bon", rev = "596957362713ae92918d3a844e5778fc6e0b0c14" }
 
 [project.entry-points.inspect_ai]
 meta = "alignment_auditor.providers"
